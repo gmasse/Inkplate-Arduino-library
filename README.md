@@ -13,6 +13,7 @@ This fork adapts the Inkplate Arduino library so it can be included as a compone
 
 - **Make SD card support optional**
   By defining `ARDUINO_INKPLATE_DISABLE_SD`, the SdFat library is fully excluded at compile time, which avoids conflicts with other filesystem implementations (like LittleFS). Web-based image loading and all other Inkplate features remain fully functional.
+  Define it for the whole build (in ESP-IDF, `idf_build_set_property(COMPILE_DEFINITIONS ARDUINO_INKPLATE_DISABLE_SD APPEND)` in the project `CMakeLists.txt`), not per file. The flag only removes functions, never data members, so the library's classes have the same layout either way: a translation unit that misses it fails to link instead of misreading memory. With SD disabled, `getSdCardOk()` returns 0.
 
 ---
 
