@@ -208,7 +208,6 @@ SPIClass *System::getSPIptr()
     return &spi2;
 }
 
-#ifndef ARDUINO_INKPLATE_DISABLE_SD
 /**
  * @brief       setSdCardOk sets sd card OK status
  *
@@ -229,7 +228,6 @@ int16_t System::getSdCardOk()
 {
     return _sdCardOk;
 }
-#endif
 
 /**
  * @brief                   Method to set time

@@ -138,9 +138,9 @@ class System : public Esp,
 
 #ifndef ARDUINO_INKPLATE2
     double readBattery();
-#ifndef ARDUINO_INKPLATE_DISABLE_SD
     void setSdCardOk(int16_t s);
     int16_t getSdCardOk();
+#ifndef ARDUINO_INKPLATE_DISABLE_SD
     int16_t sdCardInit();
     void sdCardSleep();
 
@@ -213,9 +213,7 @@ class System : public Esp,
     /* support */
     uint8_t rtcControl2;
     uint8_t _panelOn = 0;
-#ifndef ARDUINO_INKPLATE_DISABLE_SD
     int16_t _sdCardOk = 0;
-#endif
     /* time variables*/
     uint8_t rtcHour;
     uint8_t rtcMinute;
